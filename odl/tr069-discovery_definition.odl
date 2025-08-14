@@ -1,0 +1,27 @@
+%define {
+    %persistent object ACSDiscovery {
+        %protected %persistent object State {
+            /**
+            * Which source set the ACS URL that was used to establish the first successful CWMP session
+            * since the device's first boot.
+            *   - None - CWMP session has not yet been established.
+            *   - DHCP - provisioned by the DHCP server via option 125 for IPv4 or option 17 for IPv6.
+            *   - Manual - defined by user or default value.
+            * @version 1.0
+            */
+            %persistent %read-only string FirstSuccessfulProvision = "None" {
+                on action validate call check_enum ["None", "Manual", "DHCP"];
+            }
+
+            /**
+            * Indicates the status of DHCP provisioning.
+            * Can only be enabled when FirstSuccessfulProvision is either 'None' or 'DHCP', or 
+            * when the user sets an empty 'ManagementServer.URL'.
+            *   - true - enabled
+            *   - false - disabled
+            * @version 1.0
+            */
+            %persistent %read-only bool DHCPProvisionInUse = false;
+        }
+    }
+}
